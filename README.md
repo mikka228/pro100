@@ -14,9 +14,9 @@
 pro100/
 ├── README.md
 ├── docs/
-│   ├── concept.md                 # Общая концепция
-│   ├── mvp.md                     # Состав MVP
-│   ├── screens.md                 # Описание экранов
+│   ├── concept.md
+│   ├── mvp.md
+│   ├── screens.md
 │   ├── scenarios/                 # Детальные сценарии ситуаций
 │   └── spravochnik/               # Справочные материалы
 ├── content/
@@ -24,7 +24,7 @@ pro100/
 └── ...
 ```
 
-## Готовые сценарии
+## Сценарии (10)
 
 1. [Кража / кража с проникновением](docs/scenarios/01-krazha.md)
 2. [ДТП](docs/scenarios/02-dtp.md)
@@ -34,17 +34,21 @@ pro100/
 6. [Хулиганство](docs/scenarios/06-huliganstvo.md)
 7. [Правонарушения с участием несовершеннолетних](docs/scenarios/07-nesovershennoletnie.md)
 8. [Угроза убийством](docs/scenarios/08-ugroza.md)
+9. [Грабёж / Разбой](docs/scenarios/09-grabiozh-razboy.md)
+10. [Незаконный оборот наркотиков](docs/scenarios/10-narkotiki.md)
 
 ## Шаблоны документов
 
 - [Рапорт](content/templates/raport.md)
 - [Объяснение](content/templates/obyasnenie.md)
+- [Протокол осмотра места происшествия](content/templates/protokol-osmotra.md)
 
 ## Справочник
 
 - [Работа с понятыми](docs/spravochnik/ponyatye.md)
 - [Работа со следами](docs/spravochnik/sledy.md)
+- [Вещественные доказательства](docs/spravochnik/veshhestvennye-dokazatelstva.md)
 
 ---
 
-Проект развивается. Цель — сделать максимально полезный и удобный инструмент для реальной работы.
+Цель проекта — сделать максимально полезный и удобный инструмент для реальной работы на выезде.
