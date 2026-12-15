@@ -6,9 +6,9 @@
 
 ## Статус
 
-Активная проработка концепции и наполнение качественным контентом.
+Активная проработка. Фокус на качестве и практической пользе контента.
 
-## Структура репозитория
+## Структура
 
 ```
 pro100/
@@ -17,14 +17,14 @@ pro100/
 │   ├── concept.md
 │   ├── mvp.md
 │   ├── screens.md
-│   ├── scenarios/                 # Детальные сценарии ситуаций
-│   └── spravochnik/               # Справочные материалы
+│   ├── scenarios/           # 10 сценариев
+│   └── spravochnik/         # Справочные материалы
 ├── content/
-│   └── templates/                 # Шаблоны документов
+│   └── templates/           # Шаблоны документов
 └── ...
 ```
 
-## Сценарии (10)
+## Сценарии
 
 1. [Кража / кража с проникновением](docs/scenarios/01-krazha.md)
 2. [ДТП](docs/scenarios/02-dtp.md)
@@ -42,13 +42,16 @@ pro100/
 - [Рапорт](content/templates/raport.md)
 - [Объяснение](content/templates/obyasnenie.md)
 - [Протокол осмотра места происшествия](content/templates/protokol-osmotra.md)
+- [Протокол изъятия предметов и документов](content/templates/protokol-izyatiya.md)
+- [Направление на медицинское освидетельствование](content/templates/napravlenie-osvidetelstvovanie.md)
 
 ## Справочник
 
 - [Работа с понятыми](docs/spravochnik/ponyatye.md)
 - [Работа со следами](docs/spravochnik/sledy.md)
 - [Вещественные доказательства](docs/spravochnik/veshhestvennye-dokazatelstva.md)
+- [Частые нарушения при оформлении](docs/spravochnik/chastye-narusheniya.md)
 
 ---
 
-Цель проекта — сделать максимально полезный и удобный инструмент для реальной работы на выезде.
+Цель — сделать инструмент, которым реально удобно пользоваться на выезде.
