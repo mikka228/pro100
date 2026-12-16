@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Вызов.PRO — Демо</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #1a1d24;
+      --surface2: #242830;
+      --border: #2e333d;
+      --text: #e8eaed;
+      --text-muted: #9aa0a6;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ===== APP SHELL ===== */
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      position: relative;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 17, 21, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    header .back {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 15px;
+      cursor: pointer;
+      padding: 6px 0;
+      display: none;
+    }
+
+    header .back.visible {
+      display: block;
+    }
+
+    header h1 {
+      font-size: 18px;
+      font-weight: 600;
+      flex: 1;
+    }
+
+    header .badge {
+      font-size: 11px;
+      background: var(--surface2);
+      color: var(--text-muted);
+      padding: 3px 8px;
+      border-radius: 20px;
+    }
+
+    /* ===== SCREENS ===== */
+    .screen {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      padding-bottom: 80px;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    /* ===== HOME ===== */
+    .search-box {
+      margin: 16px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px 12px 42px;
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    .quick-btn {
+      margin: 0 16px 20px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: white;
+      border: none;
+      border-radius: var(--radius);
+      padding: 16px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+
+    .quick-btn:active {
+      transform: scale(0.98);
+    }
+
+    .section-title {
+      padding: 0 16px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* ===== CARDS ===== */
+    .card-list {
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: background 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .card:active {
+      background: var(--surface2);
+    }
+
+    .card .icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--surface2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .card .info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card .info h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .card .info p {
+      font-size: 13px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card .arrow {
+      color: var(--text-muted);
+      font-size: 18px;
+    }
+
+    /* ===== SCENARIO DETAIL ===== */
+    .scenario-header {
+      padding: 20px 16px 8px;
+    }
+
+    .scenario-header h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .scenario-header .desc {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .block {
+      margin: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .block-title {
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface2);
+    }
+
+    .checklist {
+      list-style: none;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .checklist li:last-child {
+      border-bottom: none;
+    }
+
+    .checklist li.checked {
+      background: rgba(34, 197, 94, 0.06);
+    }
+
+    .checklist li.checked .check-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .checkbox {
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .checklist li.checked .checkbox {
+      background: var(--success);
+      border-color: var(--success);
+    }
+
+    .checklist li.checked .checkbox::after {
+      content: "✓";
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .check-text {
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .simple-list {
+      list-style: none;
+    }
+
+    .simple-list li {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .simple-list li:last-child {
+      border-bottom: none;
+    }
+
+    .error-list li {
+      position: relative;
+      padding-left: 28px;
+    }
+
+    .error-list li::before {
+      content: "!";
+      position: absolute;
+      left: 16px;
+      color: var(--warning);
+      font-weight: 700;
+    }
+
+    .quote {
+      margin: 0;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    .quote:last-child {
+      border-bottom: none;
+    }
+
+    .quote strong {
+      display: block;
+      color: var(--text);
+      font-style: normal;
+      font-size: 12px;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* ===== BOTTOM NAV ===== */
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      background: rgba(26, 29, 36, 0.95);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+      z-index: 50;
+    }
+
+    nav button {
+      flex: 1;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 11px;
+      padding: 6px 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    nav button.active {
+      color: var(--accent);
+    }
+
+    nav button span.icon {
+      font-size: 20px;
+    }
+
+    /* ===== EMPTY / PLACEHOLDER ===== */
+    .placeholder {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .placeholder .big-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+      opacity: 0.5;
+    }
+
+    .placeholder h3 {
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    /* ===== UTIL ===== */
+    .progress-bar {
+      height: 4px;
+      background: var(--surface2);
+      margin: 0 16px 8px;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress-bar .fill {
+      height: 100%;
+      background: var(--success);
+      transition: width 0.25s;
+      width: 0%;
+    }
+
+    .progress-text {
+      padding: 0 16px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <button class="back" id="backBtn" onclick="goBack()">← Назад</button>
+      <h1 id="headerTitle">Вызов.PRO</h1>
+      <span class="badge">DEMO</span>
+    </header>
+
+    <!-- HOME SCREEN -->
+    <div class="screen active" id="screen-home">
+      <div class="search-box">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" placeholder="Поиск ситуации..." id="searchInput" oninput="filterScenarios()" />
+      </div>
+
+      <button class="quick-btn" onclick="showScreen('scenarios')">
+        🚨 Я на вызове
+      </button>
+
+      <div class="section-title">Частые ситуации</div>
+      <div class="card-list" id="homeCards"></div>
+    </div>
+
+    <!-- SCENARIOS LIST -->
+    <div class="screen" id="screen-scenarios">
+      <div class="section-title" style="padding-top:16px">Все ситуации</div>
+      <div class="card-list" id="scenariosList"></div>
+    </div>
+
+    <!-- SCENARIO DETAIL -->
+    <div class="screen" id="screen-detail">
+      <div class="scenario-header">
+        <h2 id="detailTitle"></h2>
+        <p class="desc" id="detailDesc"></p>
+      </div>
+
+      <div class="progress-bar"><div class="fill" id="progressFill"></div></div>
+      <div class="progress-text" id="progressText">0 из 0 выполнено</div>
+
+      <div class="block">
+        <div class="block-title">Чек-лист на месте</div>
+        <ul class="checklist" id="detailChecklist"></ul>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Какие документы нужны</div>
+        <ul class="simple-list" id="detailDocs"></ul>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Типичные ошибки</div>
+        <ul class="simple-list error-list" id="detailErrors"></ul>
+      </div>
+
+      <div class="block" id="formulasBlock" style="display:none">
+        <div class="block-title">Полезные формулировки</div>
+        <div id="detailFormulas"></div>
+      </div>
+    </div>
+
+    <!-- DOCS SCREEN -->
+    <div class="screen" id="screen-docs">
+      <div class="placeholder">
+        <div class="big-icon">📄</div>
+        <h3>Шаблоны документов</h3>
+        <p>В полной версии здесь будут готовые шаблоны рапортов, протоколов и постановлений с возможностью копирования.</p>
+      </div>
+    </div>
+
+    <!-- REF SCREEN -->
+    <div class="screen" id="screen-ref">
+      <div class="placeholder">
+        <div class="big-icon">📚</div>
+        <h3>Справочник</h3>
+        <p>Работа с понятыми, следами, вещественными доказательствами и частые нарушения при оформлении.</p>
+      </div>
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <nav>
+      <button class="active" data-screen="home" onclick="showScreen('home')">
+        <span class="icon">🏠</span>
+        Главная
+      </button>
+      <button data-screen="scenarios" onclick="showScreen('scenarios')">
+        <span class="icon">📋</span>
+        Ситуации
+      </button>
+      <button data-screen="docs" onclick="showScreen('docs')">
+        <span class="icon">📄</span>
+        Документы
+      </button>
+      <button data-screen="ref" onclick="showScreen('ref')">
+        <span class="icon">📚</span>
+        Справочник
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    const scenarios = [
+      {
+        id: "krazha",
+        icon: "🏠",
+        title: "Кража / с проникновением",
+        short: "Хищение имущества из квартиры, авто, магазина",
+        desc: "Хищение чужого имущества. Наиболее частый случай — кража из квартиры, автомобиля, магазина, с проникновением или без.",
+        checklist: [
+          "Обеспечить охрану места происшествия (не допускать посторонних)",
+          "Установить личность потерпевшего и получить от него объяснения",
+          "Выявить возможных очевидцев и опросить их",
+          "Провести осмотр места происшествия",
+          "Зафиксировать способ проникновения (если был)",
+          "Зафиксировать обстановку в помещении / на месте",
+          "Обнаружить и изъять следы (отпечатки, следы орудий взлома и т.д.)",
+          "Составить протокол осмотра места происшествия",
+          "При необходимости составить протокол изъятия",
+          "Решить вопрос о возбуждении уголовного дела"
+        ],
+        docs: [
+          "Протокол осмотра места происшествия",
+          "Объяснение (допрос) потерпевшего",
+          "Рапорт",
+          "Протокол изъятия (при необходимости)",
+          "Постановление о возбуждении / об отказе"
+        ],
+        errors: [
+          "Описание обстановки слишком общее («беспорядок»)",
+          "Не фиксируются следы орудия взлома и их размеры",
+          "Не указывается точное время обнаружения пропажи",
+          "Плохо работают с понятыми",
+          "Не устанавливают круг лиц, имевших доступ"
+        ],
+        formulas: [
+          { title: "Способ проникновения", text: "«При осмотре входной двери обнаружены следы воздействия постороннего предмета в районе замочной скважины / отжим двери... Размер повреждения...»" },
+          { title: "Обстановка", text: "«В жилой комнате на полу обнаружены разбросанные вещи, ящики шкафа выдвинуты, содержимое находится в беспорядке. Со слов потерпевшего, ранее вещи находились...»" },
+          { title: "Следы", text: "«На внутренней стороне входной двери обнаружен след пальца руки, пригодный для идентификации. След изъят путём...»" }
+        ]
+      },
+      {
+        id: "dtp",
+        icon: "🚗",
+        title: "ДТП",
+        short: "Дорожно-транспортное происшествие",
+        desc: "Дорожно-транспортное происшествие с повреждением транспортных средств, возможным причинением вреда здоровью или смертью.",
+        checklist: [
+          "Обеспечить безопасность на месте (знак, эвакуация)",
+          "Вызвать скорую помощь при наличии пострадавших",
+          "Установить личности участников и свидетелей",
+          "Зафиксировать положение транспортных средств (схема + фото)",
+          "Зафиксировать повреждения транспортных средств",
+          "Осмотреть место (тормозной путь, осколки, следы)",
+          "Опросить участников и свидетелей",
+          "Проверить документы на ТС и у водителей",
+          "Составить необходимые документы",
+          "Принять решение по квалификации"
+        ],
+        docs: [
+          "Протокол / акт осмотра места происшествия",
+          "Схема места ДТП",
+          "Объяснения участников и свидетелей",
+          "Рапорт"
+        ],
+        errors: [
+          "Плохо составляется схема (нет привязки к ориентирам)",
+          "Не фиксируются все повреждения",
+          "Не измеряется тормозной путь",
+          "Участников не разводят — начинают договариваться"
+        ]
+      },
+      {
+        id: "byt",
+        icon: "🏠",
+        title: "Бытовое насилие",
+        short: "Семейный конфликт с применением насилия",
+        desc: "Конфликт между членами семьи или лицами, проживающими совместно, с применением насилия или угрозой его применения.",
+        checklist: [
+          "Оценить обстановку с точки зрения безопасности",
+          "Развести стороны при необходимости",
+          "Оказать помощь пострадавшим, вызвать скорую",
+          "Установить личности всех присутствующих",
+          "Выяснить, что произошло и были ли ранее подобные случаи",
+          "Зафиксировать телесные повреждения",
+          "Опросить потерпевшего, подозреваемого, свидетелей",
+          "Осмотреть место происшествия при необходимости",
+          "Решить вопрос о возбуждении дела и мерах защиты"
+        ],
+        docs: [
+          "Объяснения / протоколы допроса",
+          "Рапорт",
+          "Направление на медицинское освидетельствование",
+          "Постановление о возбуждении дела"
+        ],
+        errors: [
+          "Недооценка опасности ситуации",
+          "Опрос потерпевшего в присутствии агрессора",
+          "Игнорирование предыдущих обращений",
+          "Не предлагают меры защиты потерпевшему"
+        ]
+      },
+      {
+        id: "trup",
+        icon: "☠️",
+        title: "Обнаружение трупа",
+        short: "Обнаружение тела умершего человека",
+        desc: "Обнаружение тела умершего человека. Может быть результатом преступления, несчастного случая, суицида или естественной смерти.",
+        checklist: [
+          "Обеспечить охрану места обнаружения",
+          "Вызвать следователя и эксперта-криминалиста",
+          "Зафиксировать обстановку до начала осмотра",
+          "Установить личность умершего (если возможно)",
+          "Провести осмотр места происшествия",
+          "Зафиксировать положение тела и повреждения",
+          "Обнаружить и изъять возможные доказательства",
+          "Установить круг лиц, последними видевшими умершего",
+          "Составить протокол осмотра места происшествия"
+        ],
+        docs: [
+          "Протокол осмотра места происшествия",
+          "Рапорт",
+          "Протоколы изъятия",
+          "Постановление о возбуждении (при признаках преступления)"
+        ],
+        errors: [
+          "Нарушение обстановки до приезда СОГ",
+          "Плохое описание положения тела",
+          "Игнорирование мелких следов и предметов"
+        ]
+      },
+      {
+        id: "poboi",
+        icon: "👊",
+        title: "Побои / вред здоровью",
+        short: "Причинение физической боли или вреда здоровью",
+        desc: "Причинение физической боли или вреда здоровью другому человеку.",
+        checklist: [
+          "Оценить необходимость медицинской помощи",
+          "Зафиксировать видимые телесные повреждения",
+          "Установить личности участников и свидетелей",
+          "Подробно опросить потерпевшего о механизме побоев",
+          "Опросить подозреваемого и свидетелей",
+          "Осмотреть место происшествия",
+          "Направить на медицинское освидетельствование",
+          "Изъять возможные орудия преступления"
+        ],
+        docs: [
+          "Объяснения / протоколы допроса",
+          "Рапорт",
+          "Направление на медицинское освидетельствование",
+          "Протокол изъятия (при необходимости)"
+        ],
+        errors: [
+          "Поверхностный опрос («ударил по лицу» без деталей)",
+          "Не фиксируют все повреждения и локализацию",
+          "Не направляют на освидетельствование своевременно"
+        ]
+      },
+      {
+        id: "razboy",
+        icon: "🔪",
+        title: "Грабёж / Разбой",
+        short: "Открытое хищение или нападение с насилием",
+        desc: "Открытое хищение чужого имущества либо нападение в целях хищения с применением насилия.",
+        checklist: [
+          "Обеспечить безопасность потерпевшего",
+          "Оказать помощь пострадавшим",
+          "Организовать розыск подозреваемых по горячим следам",
+          "Подробно опросить потерпевшего (приметы, механизм)",
+          "Выявить и опросить очевидцев",
+          "Осмотреть место нападения и путь отхода",
+          "Зафиксировать телесные повреждения",
+          "Изъять возможные вещественные доказательства",
+          "Направить на медицинское освидетельствование"
+        ],
+        docs: [
+          "Протокол осмотра места происшествия",
+          "Объяснение потерпевшего",
+          "Объяснения свидетелей",
+          "Рапорт",
+          "Направление на освидетельствование"
+        ],
+        errors: [
+          "Теряют время — не организуют розыск сразу",
+          "Поверхностно фиксируют приметы нападавших",
+          "Не осматривают путь отхода преступников"
+        ]
+      }
+    ];
+
+    let currentScreen = "home";
+    let currentScenario = null;
+    let checkedItems = {};
+
+    function showScreen(name, scenarioId = null) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById("screen-" + name).classList.add("active");
+
+      document.querySelectorAll("nav button").forEach(b => {
+        b.classList.toggle("active", b.dataset.screen === name);
+      });
+
+      const backBtn = document.getElementById("backBtn");
+      const title = document.getElementById("headerTitle");
+
+      if (name === "detail" && scenarioId) {
+        currentScenario = scenarios.find(s => s.id === scenarioId);
+        renderScenario(currentScenario);
+        backBtn.classList.add("visible");
+        title.textContent = currentScenario.title;
+        currentScreen = "detail";
+      } else if (name === "scenarios") {
+        backBtn.classList.remove("visible");
+        title.textContent = "Ситуации";
+        currentScreen = "scenarios";
+      } else if (name === "docs") {
+        backBtn.classList.remove("visible");
+        title.textContent = "Документы";
+        currentScreen = "docs";
+      } else if (name === "ref") {
+        backBtn.classList.remove("visible");
+        title.textContent = "Справочник";
+        currentScreen = "ref";
+      } else {
+        backBtn.classList.remove("visible");
+        title.textContent = "Вызов.PRO";
+        currentScreen = "home";
+      }
+
+      window.scrollTo(0, 0);
+    }
+
+    function goBack() {
+      if (currentScreen === "detail") {
+        showScreen("scenarios");
+      } else {
+        showScreen("home");
+      }
+    }
+
+    function renderHome() {
+      const container = document.getElementById("homeCards");
+      container.innerHTML = scenarios.slice(0, 5).map(s => cardHTML(s)).join("");
+    }
+
+    function renderScenariosList(filter = "") {
+      const container = document.getElementById("scenariosList");
+      const filtered = scenarios.filter(s =>
+        s.title.toLowerCase().includes(filter) ||
+        s.short.toLowerCase().includes(filter)
+      );
+      container.innerHTML = filtered.map(s => cardHTML(s)).join("") || "<p style='padding:16px;color:var(--text-muted)'>Ничего не найдено</p>";
+    }
+
+    function cardHTML(s) {
+      return `
+        <div class="card" onclick="showScreen('detail', '${s.id}')">
+          <div class="icon">${s.icon}</div>
+          <div class="info">
+            <h3>${s.title}</h3>
+            <p>${s.short}</p>
+          </div>
+          <div class="arrow">›</div>
+        </div>
+      `;
+    }
+
+    function renderScenario(s) {
+      document.getElementById("detailTitle").textContent = s.title;
+      document.getElementById("detailDesc").textContent = s.desc;
+
+      if (!checkedItems[s.id]) checkedItems[s.id] = {};
+
+      const list = document.getElementById("detailChecklist");
+      list.innerHTML = s.checklist.map((item, i) => {
+        const checked = checkedItems[s.id][i] ? "checked" : "";
+        return `
+          <li class="${checked}" onclick="toggleCheck('${s.id}', ${i})">
+            <div class="checkbox"></div>
+            <div class="check-text">${item}</div>
+          </li>
+        `;
+      }).join("");
+
+      document.getElementById("detailDocs").innerHTML = s.docs.map(d => `<li>${d}</li>`).join("");
+      document.getElementById("detailErrors").innerHTML = s.errors.map(e => `<li>${e}</li>`).join("");
+
+      const formulasBlock = document.getElementById("formulasBlock");
+      if (s.formulas && s.formulas.length) {
+        formulasBlock.style.display = "block";
+        document.getElementById("detailFormulas").innerHTML = s.formulas.map(f =>
+          `<div class="quote"><strong>${f.title}</strong>${f.text}</div>`
+        ).join("");
+      } else {
+        formulasBlock.style.display = "none";
+      }
+
+      updateProgress(s);
+    }
+
+    function toggleCheck(scenarioId, index) {
+      if (!checkedItems[scenarioId]) checkedItems[scenarioId] = {};
+      checkedItems[scenarioId][index] = !checkedItems[scenarioId][index];
+      const s = scenarios.find(x => x.id === scenarioId);
+      renderScenario(s);
+    }
+
+    function updateProgress(s) {
+      const total = s.checklist.length;
+      const done = Object.values(checkedItems[s.id] || {}).filter(Boolean).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("progressFill").style.width = pct + "%";
+      document.getElementById("progressText").textContent = `${done} из ${total} выполнено`;
+    }
+
+    function filterScenarios() {
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      if (currentScreen === "home" || currentScreen === "scenarios") {
+        // simple: just re-render list if on scenarios, or filter home cards
+      }
+      renderScenariosList(q);
+    }
+
+    // Init
+    renderHome();
+    renderScenariosList();
+  </script>
+</body>
+</html>
